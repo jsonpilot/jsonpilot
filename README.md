@@ -80,11 +80,20 @@ npm install @jsonpilot/jsonpilot
 ```js
 import { validate, format, repair, toCsv, toTypes } from "@jsonpilot/jsonpilot";
 
-validate('{"a": 1,}');          // { valid: false, error: { message: "...", line: 1, column: 9 } }
-format('{"a":[1,2]}');          // pretty-printed with 2 spaces
-repair("{name: 'Ada', ok: True,}").output;   // '{"name": "Ada", "ok": true}'
-toCsv('[{"id":1,"user":{"name":"Ada"}}]');    // 'id,user.name\n1,Ada'
+validate('{"a": 1,}');
+// { valid: false, error: { message: "Trailing comma…", line: 1, column: 9 } }
+
+format('{"a":[1,2]}');
+// pretty-printed with 2 spaces
+
+repair("{name: 'Ada', ok: True,}").output;
+// '{"name": "Ada", "ok": true}'
+
+toCsv('[{"id":1,"user":{"name":"Ada"}}]');
+// 'id,user.name\n1,Ada'
+
 toTypes('{"id":1,"name":"Ada"}', "typescript", { rootName: "User" });
+// 'export interface User {\n  id: number;\n  name: string;\n}\n'
 ```
 
 Every function takes JSON text and returns text. Big numbers like `12345678901234567890` are kept exactly, and errors tell you the line and column.
@@ -100,26 +109,37 @@ curl -s https://api.example.com/users | npx @jsonpilot/jsonpilot to-csv -o users
 
 | Task | In code | In the terminal |
 |---|---|---|
-| Check JSON, with line and column | `validate(text)` | `jsonpilot validate data.json` |
-| Pretty-print | `format(text, { indent: 2 })` | `jsonpilot format data.json --indent 4` |
-| Minify | `minify(text)` | `jsonpilot minify data.json` |
-| Sort keys | `sortKeys(text)` | `jsonpilot format data.json --sort` |
-| Fix broken or AI-generated JSON | `repair(text)` | `jsonpilot repair broken.txt` |
-| JSONC / JSON5 → JSON | `fromJsonc(text)` | `jsonpilot from-jsonc tsconfig.json` |
-| JSON ⇄ CSV | `toCsv(text)`, `fromCsv(text)` | `jsonpilot to-csv`, `jsonpilot from-csv` |
-| JSON ⇄ YAML | `toYaml(text)`, `fromYaml(text)` | `jsonpilot to-yaml`, `jsonpilot from-yaml` |
-| JSON → XML | `toXml(text)` | `jsonpilot to-xml data.json --root items` |
-| JSON → SQL inserts | `toSql(text, { table: "users" })` | `jsonpilot to-sql data.json --table users --dialect mysql` |
-| JSON → Markdown table | `toMarkdown(text)` | `jsonpilot to-markdown data.json` |
-| Types from sample JSON | `toTypes(text, "python")` | `jsonpilot types data.json --lang go --name User` |
-| JSON Schema from sample JSON | `toSchema(text)` | `jsonpilot schema data.json` |
-| Flatten / unflatten | `flatten(text)`, `unflatten(text)` | `jsonpilot flatten data.json` |
-| Compare two files | `diff(left, right)` | `jsonpilot diff old.json new.json` |
-| Deep-merge two files | `merge(left, right)` | `jsonpilot merge base.json overrides.json` |
+| Check JSON | `validate(text)` | `jsonpilot validate a.json` |
+| Pretty-print | `format(text)` | `jsonpilot format a.json` |
+| Minify | `minify(text)` | `jsonpilot minify a.json` |
+| Sort keys | `sortKeys(text)` | `jsonpilot format a.json --sort` |
+| Fix broken JSON | `repair(text)` | `jsonpilot repair a.txt` |
+| JSONC / JSON5 → JSON | `fromJsonc(text)` | `jsonpilot from-jsonc a.jsonc` |
+| JSON → CSV | `toCsv(text)` | `jsonpilot to-csv a.json` |
+| CSV → JSON | `fromCsv(text)` | `jsonpilot from-csv a.csv` |
+| JSON → YAML | `toYaml(text)` | `jsonpilot to-yaml a.json` |
+| YAML → JSON | `fromYaml(text)` | `jsonpilot from-yaml a.yaml` |
+| JSON → XML | `toXml(text)` | `jsonpilot to-xml a.json` |
+| JSON → SQL | `toSql(text)` | `jsonpilot to-sql a.json` |
+| JSON → Markdown | `toMarkdown(text)` | `jsonpilot to-markdown a.json` |
+| Types | `toTypes(text, "go")` | `jsonpilot types a.json --lang go` |
+| JSON Schema | `toSchema(text)` | `jsonpilot schema a.json` |
+| Flatten | `flatten(text)` | `jsonpilot flatten a.json` |
+| Unflatten | `unflatten(text)` | `jsonpilot unflatten a.json` |
+| Compare | `diff(a, b)` | `jsonpilot diff a.json b.json` |
+| Deep-merge | `merge(a, b)` | `jsonpilot merge a.json b.json` |
 
-Types can be generated for **TypeScript, Python, Java, C#, Go, Kotlin, Swift, Rust and PHP**, in styles such as TypeScript type aliases, Pydantic models or Java records (the `variant` option, or `--variant` in the terminal).
+**Types** can be generated for TypeScript, Python, Java, C#, Go, Kotlin, Swift, Rust and PHP, in styles such as TypeScript type aliases, Pydantic models or Java records.
 
-The terminal reads a file, or standard input when you pipe JSON in. Add `-o file` to save the result. Run `npx @jsonpilot/jsonpilot --help` for every option.
+**Useful terminal options:**
+
+- `-o file` saves the result instead of printing it
+- `--indent 4` or `--indent tab` sets the indentation
+- `--table users --dialect mysql` for `to-sql` (also `postgres`, `sqlite`, `sqlserver`)
+- `--lang python --name User --variant pydantic` for `types`
+- `--delimiter ";"` for `to-csv` and `from-csv`
+
+With no file, the terminal reads standard input, so you can pipe JSON in. Run `npx @jsonpilot/jsonpilot --help` to see everything.
 
 **Exit codes:** `0` OK, `1` invalid JSON or files differ, `2` a usage error such as a missing file.
 
