@@ -1,10 +1,15 @@
 <div align="center">
 
-# JSONPilot
+<a href="https://jsonpilot.com/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jsonpilot/jsonpilot/main/docs/logo-dark.svg">
+    <img src="https://raw.githubusercontent.com/jsonpilot/jsonpilot/main/docs/logo.svg" alt="JSONPilot" width="300">
+  </picture>
+</a>
 
 **Your co-pilot for JSON.** Validate, format, repair, convert and explore JSON in one fast workspace.
 
-**[jsonpilot.com](https://jsonpilot.com)**
+**[Open JSONPilot → jsonpilot.com](https://jsonpilot.com/)**
 
 ![Free](https://img.shields.io/badge/price-free-2ea44f)
 ![No sign-up](https://img.shields.io/badge/sign--up-not%20needed-2ea44f)
@@ -13,7 +18,7 @@
 
 </div>
 
----
+<a href="https://jsonpilot.com/"><img src="https://raw.githubusercontent.com/jsonpilot/jsonpilot/main/docs/home-dark.png" alt="JSONPilot in dark mode: the JSON Validator and Formatter with formatted sample JSON, line numbers, a Valid JSON status, and buttons to format, minify, sort keys, validate, copy and download" width="100%"></a>
 
 ## What is JSONPilot?
 
@@ -62,7 +67,8 @@ Create types and classes from your JSON in **TypeScript · Python · Java · C# 
 | Tool | What it does |
 |---|---|
 | [**SMTP Checker**](https://smtpchecker.com) | Test any SMTP server: SSL/TLS, login and a test email, plus MX, SPF, DKIM and DMARC checks |
-| [**Loremly**](https://loremly.com) | Lorem Ipsum and placeholder content as text, HTML, Markdown, JSON or JSX |
+| [**Loremly**](https://www.loremly.com) | Lorem Ipsum and placeholder content as text, HTML, Markdown, JSON or JSX |
+| [**HTTP Audit**](https://httpaudit.vercel.app) | Check a website's security headers, CSP, TLS and cookies, graded A+ to F with fixes |
 
 ## 💬 Feedback
 
@@ -74,6 +80,6 @@ If JSONPilot saves you time, a ⭐ on this repo helps other developers find it.
 
 <div align="center">
 
-**[jsonpilot.com](https://jsonpilot.com)** · Fast · Free · No sign-up
+**[jsonpilot.com](https://jsonpilot.com/)** · Fast · Free · No sign-up
 
 </div>
