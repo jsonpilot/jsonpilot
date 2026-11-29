@@ -15,6 +15,7 @@
 ![No sign-up](https://img.shields.io/badge/sign--up-not%20needed-2ea44f)
 ![Runs in your browser](https://img.shields.io/badge/runs%20in-your%20browser-0969da)
 ![44 tools](https://img.shields.io/badge/tools-44-8250df)
+[![npm](https://img.shields.io/npm/v/@jsonpilot/jsonpilot?label=npm)](https://www.npmjs.com/package/@jsonpilot/jsonpilot)
 
 </div>
 
@@ -23,6 +24,8 @@
 ## What is JSONPilot?
 
 JSONPilot is a free set of **44 JSON tools** that run right in your browser. Paste your JSON and it's validated as you type. Then format it, fix it, convert it or explore it, without installing anything or creating an account.
+
+The same tools are also an **[npm package](#-use-it-in-code-and-the-terminal)** for your code and terminal.
 
 ## ✨ Tools
 
@@ -61,6 +64,72 @@ Create types and classes from your JSON in **TypeScript · Python · Java · C# 
 - 🚪 **No sign-up.** Open it and start
 - 🌐 **In your browser.** Nothing to install, on desktop, tablet or phone
 - 🧰 **Everything in one place.** Validate, format, repair, convert and generate without switching sites
+
+## 📦 Use it in code and the terminal
+
+The engine behind jsonpilot.com, as a library and a command-line tool. Same results as the website.
+
+**1. Install**
+
+```bash
+npm install @jsonpilot/jsonpilot
+```
+
+**2. Use it**
+
+```js
+import { validate, format, repair, toCsv, toTypes } from "@jsonpilot/jsonpilot";
+
+validate('{"a": 1,}');          // { valid: false, error: { message: "...", line: 1, column: 9 } }
+format('{"a":[1,2]}');          // pretty-printed with 2 spaces
+repair("{name: 'Ada', ok: True,}").output;   // '{"name": "Ada", "ok": true}'
+toCsv('[{"id":1,"user":{"name":"Ada"}}]');    // 'id,user.name\n1,Ada'
+toTypes('{"id":1,"name":"Ada"}', "typescript", { rootName: "User" });
+```
+
+Every function takes JSON text and returns text. Big numbers like `12345678901234567890` are kept exactly, and errors tell you the line and column.
+
+**No code?** Run it in your terminal without installing anything:
+
+```bash
+npx @jsonpilot/jsonpilot repair broken.json -o fixed.json
+curl -s https://api.example.com/users | npx @jsonpilot/jsonpilot to-csv -o users.csv
+```
+
+### Everything it can do
+
+| Task | In code | In the terminal |
+|---|---|---|
+| Check JSON, with line and column | `validate(text)` | `jsonpilot validate data.json` |
+| Pretty-print | `format(text, { indent: 2 })` | `jsonpilot format data.json --indent 4` |
+| Minify | `minify(text)` | `jsonpilot minify data.json` |
+| Sort keys | `sortKeys(text)` | `jsonpilot format data.json --sort` |
+| Fix broken or AI-generated JSON | `repair(text)` | `jsonpilot repair broken.txt` |
+| JSONC / JSON5 → JSON | `fromJsonc(text)` | `jsonpilot from-jsonc tsconfig.json` |
+| JSON ⇄ CSV | `toCsv(text)`, `fromCsv(text)` | `jsonpilot to-csv`, `jsonpilot from-csv` |
+| JSON ⇄ YAML | `toYaml(text)`, `fromYaml(text)` | `jsonpilot to-yaml`, `jsonpilot from-yaml` |
+| JSON → XML | `toXml(text)` | `jsonpilot to-xml data.json --root items` |
+| JSON → SQL inserts | `toSql(text, { table: "users" })` | `jsonpilot to-sql data.json --table users --dialect mysql` |
+| JSON → Markdown table | `toMarkdown(text)` | `jsonpilot to-markdown data.json` |
+| Types from sample JSON | `toTypes(text, "python")` | `jsonpilot types data.json --lang go --name User` |
+| JSON Schema from sample JSON | `toSchema(text)` | `jsonpilot schema data.json` |
+| Flatten / unflatten | `flatten(text)`, `unflatten(text)` | `jsonpilot flatten data.json` |
+| Compare two files | `diff(left, right)` | `jsonpilot diff old.json new.json` |
+| Deep-merge two files | `merge(left, right)` | `jsonpilot merge base.json overrides.json` |
+
+Types can be generated for **TypeScript, Python, Java, C#, Go, Kotlin, Swift, Rust and PHP**, in styles such as TypeScript type aliases, Pydantic models or Java records (the `variant` option, or `--variant` in the terminal).
+
+The terminal reads a file, or standard input when you pipe JSON in. Add `-o file` to save the result. Run `npx @jsonpilot/jsonpilot --help` for every option.
+
+**Exit codes:** `0` OK, `1` invalid JSON or files differ, `2` a usage error such as a missing file.
+
+**Using `require` (CommonJS)?** That works too:
+
+```js
+const { format } = require("@jsonpilot/jsonpilot");
+```
+
+Works in Node 20+, browsers, Deno, Bun and edge runtimes, with TypeScript types included. The only dependency is [`yaml`](https://www.npmjs.com/package/yaml), for YAML.
 
 ## 🧭 More free tools
 

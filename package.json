@@ -1,0 +1,84 @@
+{
+  "name": "@jsonpilot/jsonpilot",
+  "version": "1.0.0",
+  "description": "The JSON tools from jsonpilot.com as a library and CLI: validate with line and column, format, minify, sort keys, repair broken and AI-generated JSON, convert to CSV, YAML, XML, SQL and Markdown, generate TypeScript, Python, Go and more types, JSON Schema, flatten, diff and merge. Lossless numbers.",
+  "keywords": [
+    "json",
+    "json-validator",
+    "json-formatter",
+    "json-repair",
+    "fix-json",
+    "json-to-csv",
+    "json-to-yaml",
+    "json-to-xml",
+    "json-to-sql",
+    "json-to-typescript",
+    "json-schema",
+    "json-diff",
+    "jsonc",
+    "json5",
+    "lossless-json",
+    "cli"
+  ],
+  "license": "MIT",
+  "author": "CK Giri <ckgdev@gmail.com>",
+  "homepage": "https://jsonpilot.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jsonpilot/jsonpilot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jsonpilot/jsonpilot/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "jsonpilot": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc -p .",
+    "prepublishOnly": "npm run typecheck && npm run build && npm test",
+    "release": "npm version patch && git push --follow-tags",
+    "release:minor": "npm version minor && git push --follow-tags",
+    "release:major": "npm version major && git push --follow-tags"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "ajv": "^8.20.0",
+    "ajv-draft-04": "^1.0.0",
+    "ajv-formats": "^3.0.1",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^2.1.9"
+  }
+}

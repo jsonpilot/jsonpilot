@@ -1,0 +1,45 @@
+name: Publish to npm
+
+# Runs when a version tag is pushed, e.g. `git tag v1.0.0 && git push origin v1.0.0`.
+# Uses npm Trusted Publishing (OIDC): no npm token is stored in GitHub.
+# The version goes live on npm straight away, with provenance.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  id-token: write # lets npm verify this workflow and add provenance
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          # No registry-url: it writes a placeholder token that npm would try instead of OIDC.
+
+      # Trusted Publishing needs npm 11.5.1 or later.
+      - run: npm install -g npm@latest && npm --version
+
+      - run: npm ci
+
+      - name: Check the tag matches package.json
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME doesn't match package.json version $version"
+            exit 1
+          fi
+
+      # prepublishOnly runs the type check, build and tests first.
+      - name: npm publish
+        run: |
+          set -o pipefail
+          npm publish --loglevel verbose 2>&1 | tee publish.log
+      - name: Show npm login (OIDC) details
+        if: failure()
+        run: grep -iE "oidc|E40[0-9]|ENEEDAUTH" publish.log | sed 's/^/::warning::/' || true
