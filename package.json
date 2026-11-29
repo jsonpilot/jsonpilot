@@ -1,6 +1,6 @@
 {
   "name": "@jsonpilot/jsonpilot",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "The JSON tools from jsonpilot.com as a library and CLI: validate with line and column, format, minify, sort keys, repair broken and AI-generated JSON, convert to CSV, YAML, XML, SQL and Markdown, generate TypeScript, Python, Go and more types, JSON Schema, flatten, diff and merge. Lossless numbers.",
   "keywords": [
     "json",
